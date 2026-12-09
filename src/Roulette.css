@@ -1,0 +1,359 @@
+
+.roulette-screen {
+    min-height: 100vh;
+    background: #080807;
+    color: #f8edcf;
+    font-family: Arial, sans-serif;
+    padding-bottom: 40px;
+  }
+  
+  .roulette-header {
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #100e09;
+    border-bottom: 1px solid #59451d;
+  }
+  
+  .roulette-header button {
+    background: transparent;
+    color: #e8c76c;
+    border: 1px solid #8c6b2b;
+    border-radius: 7px;
+    padding: 10px 17px;
+    cursor: pointer;
+  }
+  
+  .roulette-logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+  
+  .roulette-logo span {
+    color: #d8ad4e;
+  }
+  
+  .roulette-wallet {
+    color: #e8c76c;
+    font-weight: bold;
+  }
+  
+  .roulette-main {
+    width: min(950px, 94%);
+    margin: 35px auto;
+    text-align: center;
+  }
+  
+  .roulette-eyebrow {
+    color: #c29b4c;
+    font-size: 11px;
+    letter-spacing: 5px;
+  }
+  
+  .roulette-main h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    margin: 12px 0;
+    letter-spacing: 5px;
+    color: #fff2cc;
+    text-shadow: 0 0 20px #bd8c36;
+  }
+  
+  .roulette-main h1 span {
+    color: #d5a844;
+  }
+  
+  .roulette-subtitle {
+    color: #9e8d68;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+  }
+  
+  .roulette-table {
+    position: relative;
+    padding: 35px 15px 25px;
+    border: 1px solid #9b7935;
+    border-radius: 25px;
+    background:
+      radial-gradient(ellipse at center, #27452c, #102518 65%, #0a120d);
+    box-shadow: 0 0 35px #c49a3a22, inset 0 0 35px #000;
+  }
+  
+  .wheel {
+    --rotation: 0deg;
+    position: relative;
+    width: min(310px, 75vw);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 12px solid #b58b36;
+    background: conic-gradient(
+      #d3b15b 0deg,
+      #382713 45deg,
+      #d3b15b 90deg,
+      #382713 135deg,
+      #d3b15b 180deg,
+      #382713 225deg,
+      #d3b15b 270deg,
+      #382713 315deg,
+      #d3b15b 360deg
+    );
+    box-shadow: 0 0 0 5px #3c2c13, 0 0 30px #d3a33b55;
+    transition: transform 4s cubic-bezier(.12,.75,.2,1);
+    transform: rotate(var(--rotation));
+  }
+  
+  .wheel.is-spinning {
+    filter: drop-shadow(0 0 15px #e6c16b);
+  }
+  
+  .wheel-numbers {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  
+  .wheel-number {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 25px;
+    height: 50%;
+    margin-left: -12px;
+    padding-top: 7px;
+    box-sizing: border-box;
+    transform-origin: 50% 100%;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 1px 3px black;
+  }
+  
+  .wheel-number.red {
+    color: #ffb1a8;
+  }
+  
+  .wheel-number.green {
+    color: #9dffb5;
+  }
+  
+  .wheel-center {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #d7b45e, #684719 70%);
+    border: 6px solid #f1d58b;
+    box-shadow: inset 0 0 15px #35220b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #241708;
+    font-size: 30px;
+    font-weight: bold;
+  }
+  
+  .wheel-center small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  
+  .wheel-pointer {
+    position: relative;
+    z-index: 2;
+    margin: -15px auto 15px;
+    color: #ffe4a0;
+    font-size: 27px;
+    text-shadow: 0 0 12px gold;
+  }
+  
+  .roulette-message {
+    color: #e8c76c;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+  
+  .winning-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 2px solid #e9c978;
+    border-radius: 50%;
+    margin-top: 15px;
+    font-size: 23px;
+    font-weight: bold;
+    box-shadow: 0 0 20px #e9c97855;
+  }
+  
+  .winning-number.red,
+  .number-option.red,
+  .bet-option.red {
+    background: #a51f27;
+    color: white;
+  }
+  
+  .winning-number.black,
+  .number-option.black,
+  .bet-option.black {
+    background: #151515;
+    color: white;
+  }
+  
+  .winning-number.green,
+  .number-option.green,
+  .bet-option.green {
+    background: #14713c;
+    color: white;
+  }
+  
+  .roulette-result {
+    color: #f5d783;
+    font-size: 17px;
+    font-weight: 900;
+    margin-top: 12px;
+    text-shadow: 0 0 15px gold;
+  }
+  
+  .roulette-betting {
+    margin-top: 30px;
+    padding: 25px;
+    background: #11100c;
+    border: 1px solid #604b24;
+    border-radius: 15px;
+  }
+  
+  .roulette-bet-amount label {
+    display: block;
+    color: #c8a75e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  
+  .roulette-bet-amount input {
+    background: #201b11;
+    border: 1px solid #9b7935;
+    color: white;
+    padding: 12px;
+    width: 130px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+  
+  .roulette-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+  
+  .bet-option {
+    min-width: 85px;
+    padding: 13px 12px;
+    border: 1px solid #b18b40;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .bet-option.even,
+  .bet-option.odd,
+  .bet-option.low,
+  .bet-option.high {
+    background: #292216;
+    color: #f3d88f;
+  }
+  
+  .bet-option.selected,
+  .number-option.selected {
+    outline: 3px solid #ffe38c;
+    box-shadow: 0 0 15px #e8c76c;
+  }
+  
+  .number-bets {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(32px, 1fr));
+    gap: 7px;
+    max-width: 570px;
+    margin: 0 auto 25px;
+  }
+  
+  .number-option {
+    min-height: 40px;
+    border: 1px solid #b18b40;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .roulette-spin {
+    width: min(350px, 100%);
+    min-height: 55px;
+    background: linear-gradient(100deg, #8c6522, #f0d27b, #9b7127);
+    border: 1px solid #f9df9b;
+    border-radius: 9px;
+    color: #201608;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 22px #d9ad4d44;
+  }
+  
+  .roulette-spin:hover {
+    filter: brightness(1.15);
+  }
+  
+  .roulette-spin:disabled {
+    opacity: .65;
+    cursor: wait;
+  }
+  
+  .roulette-disclaimer {
+    margin-top: 25px;
+    color: #766747;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  
+  @media (max-width: 550px) {
+    .roulette-header {
+      padding: 0 10px;
+    }
+  
+    .roulette-logo {
+      font-size: 12px;
+    }
+  
+    .roulette-header button {
+      padding: 8px;
+    }
+  
+    .roulette-betting {
+      padding: 15px 8px;
+    }
+  
+    .number-bets {
+      gap: 4px;
+    }
+  
+    .number-option {
+      min-height: 35px;
+      font-size: 11px;
+    }
+  }
+  

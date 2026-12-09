@@ -1,0 +1,153 @@
+
+.blackjack-page {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #173e2b, #07150f 75%);
+    color: #f6e8c5;
+    padding-bottom: 40px;
+  }
+  .bj-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #090909;
+    border-bottom: 1px solid #9b7835;
+    gap: 12px;
+  }
+  .bj-logo {
+    color: #e6bd69;
+    font: bold 20px Cinzel, serif;
+  }
+  .bj-back {
+    color: #e6bd69;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .bj-wallet { color: #e6bd69; font-size: 13px; }
+  .bj-title { text-align: center; padding: 30px 10px; }
+  .bj-title span { color: #d7ae5c; font-size: 10px; letter-spacing: 3px; }
+  .bj-title h1 { font: bold 38px Cinzel, serif; margin: 12px; }
+  .bj-title em { color: #e4bb66; font-style: normal; }
+  .bj-title p { color: #c5c8bd; font-size: 13px; }
+  .bj-table {
+    max-width: 950px;
+    min-height: 410px;
+    margin: 0 auto;
+    padding: 25px;
+    border: 9px solid #9b7130;
+    border-radius: 190px;
+    background: radial-gradient(ellipse, #207046, #0b4228);
+    box-shadow: inset 0 0 35px #041c10, 0 15px 45px #0008;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+  }
+  .bj-settings {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    color: #f4dfb0;
+    font-size: 11px;
+  }
+  .bj-settings input { accent-color: #d7ae5c; vertical-align: middle; }
+  .bj-hand { text-align: center; width: 100%; }
+  .bj-hand-label {
+    color: #f1d89c;
+    font: 14px Cinzel, serif;
+    margin-bottom: 12px;
+  }
+  .bj-hand-label span { margin-left: 12px; color: white; }
+  .bj-cards {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    min-height: 105px;
+    flex-wrap: wrap;
+  }
+  .playing-card {
+    width: 65px;
+    height: 95px;
+    background: #fffaf0;
+    color: #151515;
+    border-radius: 7px;
+    box-shadow: 0 5px 12px #0007;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 7px;
+    font: bold 18px Georgia, serif;
+  }
+  .playing-card strong { font-size: 25px; align-self: center; margin: auto; }
+  .playing-card small { font-size: 12px; align-self: flex-end; }
+  .playing-card.red-card { color: #c32727; }
+  .card-back {
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(45deg, #182a3e, #182a3e 5px, #294968 5px, #294968 10px);
+    border: 3px solid #f0d18a;
+    color: #f0d18a;
+    font-size: 34px;
+  }
+  .deal-card { animation: cardDeal .35s ease-out both; }
+  @keyframes cardDeal {
+    from { opacity: 0; transform: translateY(-30px) rotate(-8deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+  .bj-message {
+    color: #ffe4a2;
+    font: bold 16px Cinzel, serif;
+    text-align: center;
+    padding: 12px;
+  }
+  .bj-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin: 25px auto;
+    padding: 0 15px;
+  }
+  .bj-bet {
+    text-align: center;
+    color: #d7ae5c;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .bet-adjust { display: flex; align-items: center; gap: 13px; margin-top: 8px; }
+  .bet-adjust button {
+    width: 30px; height: 30px;
+    border: 1px solid #a78340;
+    background: #17140d;
+    color: #edc875;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .bet-adjust strong { color: white; font-size: 15px; }
+  .bet-adjust small { color: #d7ae5c; font-size: 9px; }
+  .bj-action {
+    background: linear-gradient(135deg, #f5d995, #bd8c36);
+    color: #171006;
+    border: 1px solid #ffe1a0;
+    border-radius: 5px;
+    padding: 14px 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .bj-action:hover { filter: brightness(1.12); }
+  .bj-action:disabled, .bet-adjust button:disabled { opacity: .4; cursor: not-allowed; }
+  .bj-action.secondary { background: #17140d; color: #eac56f; }
+  .bj-result { text-align: center; color: #eac56f; font-size: 12px; }
+  .bj-disclaimer { text-align: center; color: #958b78; font-size: 9px; letter-spacing: 1px; margin-top: 30px; }
+  @media(max-width:650px) {
+    .bj-table { border-radius: 35px; margin: 0 10px; min-height: 390px; padding: 20px 8px; }
+    .bj-title h1 { font-size: 29px; }
+    .bj-header { flex-wrap: wrap; }
+    .bj-controls { gap: 8px; }
+    .bj-action { padding: 12px 15px; }
+  }
+  

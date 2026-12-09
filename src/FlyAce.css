@@ -1,0 +1,331 @@
+
+.fly-screen {
+    min-height: 100vh;
+    background: #070711;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding-bottom: 40px;
+    overflow: hidden;
+  }
+  
+  .fly-header {
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #242044;
+    background: #0d0b1b;
+  }
+  
+  .fly-back {
+    background: transparent;
+    border: 1px solid #39305f;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .fly-logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 15px #a855f7;
+  }
+  
+  .fly-logo span,
+  .fly-content h1 span {
+    color: #b45cff;
+  }
+  
+  .fly-wallet {
+    color: #ffd76b;
+    font-weight: bold;
+  }
+  
+  .fly-content {
+    width: min(850px, 92%);
+    margin: 45px auto;
+    text-align: center;
+  }
+  
+  .fly-label {
+    color: #b45cff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: bold;
+  }
+  
+  .fly-content h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    margin: 12px 0 0;
+    letter-spacing: 8px;
+    text-shadow: 0 0 25px #8b35ff;
+  }
+  
+  .fly-subtitle {
+    color: #9995b7;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 35px;
+  }
+  
+  .flight-board {
+    position: relative;
+    min-height: 370px;
+    overflow: hidden;
+    border: 1px solid #6635a5;
+    border-radius: 22px;
+    background:
+      radial-gradient(ellipse at 50% 100%, #342064 0%, transparent 55%),
+      linear-gradient(145deg, #15102e, #080817 70%);
+    box-shadow: 0 0 30px #7028c455, inset 0 0 35px #5b21a322;
+  }
+  
+  .flight-stars {
+    position: absolute;
+    top: 25px;
+    width: 100%;
+    color: #a98bff;
+    opacity: .65;
+    letter-spacing: 12px;
+  }
+  
+  .flight-status {
+    position: relative;
+    z-index: 3;
+    margin-top: 45px;
+    color: #c3a5ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+  }
+  
+  .multiplier {
+    position: relative;
+    z-index: 3;
+    margin-top: 12px;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 15px #b45cff, 0 0 45px #8b35ff;
+  }
+  
+  .multiplier span {
+    font-size: .48em;
+    color: #b45cff;
+  }
+  
+  .flight-path {
+    position: absolute;
+    width: 75%;
+    height: 130px;
+    left: 12%;
+    bottom: 15px;
+  }
+  
+  .flight-line {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-top: 3px solid #9c4dff;
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    box-shadow: 0 -5px 20px #a855f7;
+    opacity: .5;
+  }
+  
+  .plane {
+    position: absolute;
+    left: 5%;
+    bottom: 0;
+    font-size: 55px;
+    color: #fff;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 0 12px #b45cff);
+  }
+  
+  .flight-glow {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: 10%;
+    bottom: 5px;
+    background: #d8a5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 25px 10px #9b4dff;
+  }
+  
+  .flight-board.flying .plane {
+    animation: flyAcross 8s linear forwards;
+  }
+  
+  .flight-board.flying .flight-glow {
+    animation: glowAcross 8s linear forwards;
+  }
+  
+  @keyframes flyAcross {
+    0% { left: 5%; bottom: 0; }
+    100% { left: 85%; bottom: 100px; }
+  }
+  
+  @keyframes glowAcross {
+    0% { left: 10%; bottom: 5px; }
+    100% { left: 90%; bottom: 105px; }
+  }
+  
+  .flight-board.crashed {
+    border-color: #ff3158;
+    box-shadow: 0 0 35px #ff174455;
+  }
+  
+  .flight-board.crashed .multiplier {
+    color: #ff4568;
+    text-shadow: 0 0 25px #ff1744;
+  }
+  
+  .flight-board.crashed .plane {
+    color: #ff4568;
+  }
+  
+  .crash-message {
+    position: absolute;
+    z-index: 4;
+    top: 70%;
+    width: 100%;
+    color: #ff4568;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px red;
+  }
+  
+  .win-message {
+    position: absolute;
+    z-index: 4;
+    top: 75%;
+    width: 100%;
+    color: #61ffb0;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 0 15px #00ff99;
+  }
+  
+  .fly-controls {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    justify-content: center;
+    margin: 25px auto;
+    flex-wrap: wrap;
+  }
+  
+  .bet-area {
+    text-align: left;
+  }
+  
+  .bet-area label {
+    display: block;
+    color: #a99bc8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+  }
+  
+  .bet-input-row {
+    display: flex;
+    height: 54px;
+    border: 1px solid #47336d;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #131025;
+  }
+  
+  .bet-input-row button {
+    width: 42px;
+    background: #21183a;
+    border: 0;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+  }
+  
+  .bet-input-row input {
+    width: 100px;
+    background: transparent;
+    border: 0;
+    color: white;
+    text-align: center;
+    font-size: 17px;
+    outline: none;
+  }
+  
+  .launch-button,
+  .cashout-button {
+    min-width: 220px;
+    height: 54px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  
+  .launch-button {
+    background: linear-gradient(100deg, #7629d8, #b34cff);
+    box-shadow: 0 0 25px #9b42ff66;
+  }
+  
+  .launch-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px #a855f7;
+  }
+  
+  .cashout-button {
+    background: linear-gradient(100deg, #00a86b, #00e69a);
+    color: #031b13;
+    box-shadow: 0 0 25px #00ff9955;
+  }
+  
+  .cashout-button small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+  }
+  
+  .fly-note {
+    color: #66617c;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+  }
+  
+  @media (max-width: 550px) {
+    .flight-board {
+      min-height: 320px;
+    }
+  
+    .fly-controls {
+      align-items: center;
+    }
+  
+    .bet-area {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .bet-input-row {
+      justify-content: center;
+    }
+  
+    .launch-button,
+    .cashout-button {
+      width: 100%;
+    }
+  }
+  
